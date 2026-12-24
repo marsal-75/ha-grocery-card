@@ -89,7 +89,7 @@ accent: "#6ca049"
 |---|---|---|---|
 | `entity` | entrambe | `todo.lista_spesa` / `todo.catalogo_prodotti` | Entity ID della To-do list utilizzata |
 | `catalog_entity` | lista | `todo.catalogo_prodotti` | Entity ID del catalogo consultato per i suggerimenti |
-| `catalog_path` | lista | `/lovelace-mobile/catalogo` | Percorso aperto dal comando “Gestisci catalogo” |
+| `catalog_path` | lista | `/lovelace-mobile/catalogo` | Percorso aperto dal comando “Gestisci catalogo”. Il valore predefinito è un esempio e va personalizzato in base alla propria dashboard. |
 | `title` | entrambe | titolo predefinito | Titolo visualizzato |
 | `accent` | entrambe | `#6ca049` | Colore di accento in formato CSS |
 
@@ -113,7 +113,7 @@ Prima di creare l'automazione, crea un helper di tipo **Testo** da **Impostazion
 2. Crea una nuova automazione basata su **Grocery HA Card - Notifica nuovi prodotti**.
 3. Seleziona la To-do list della spesa e l'helper appena creato.
 4. Imposta il ritardo (30 secondi per default), il titolo e il percorso da aprire dalla notifica.
-5. Nel campo **Azione di notifica**, scegli il servizio notify che usi sul tuo Home Assistant.
+5. Nel campo **Azione di notifica**, scegli il servizio notify che vuoi utilizzare.
 
 L'azione di notifica può usare queste tre variabili:
 
@@ -140,7 +140,8 @@ Il Blueprint accumula gli UID degli articoli, attende il tempo configurato dall'
 
 - Il raggruppamento per categoria della lista viene salvato nel browser del dispositivo; l'elenco prodotti e le categorie sono invece memorizzati nelle To-do list di Home Assistant.
 - La categoria di un prodotto è salvata nella descrizione della To-do list nel formato `categoria: Nome categoria`.
-- Le categorie iniziali sono definite nel file JavaScript e includono **Extra** prima di **Da classificare**.
+- Le categorie iniziali sono definite nel file JavaScript e qualsiasi altra eventuale categoria va aggiunta sempre prima di **Da classificare**.
+- /lovelace-mobile/catalogo è un percorso di esempio. Sostituiscilo con il percorso effettivo della tua dashboard e della vista Catalogo in Home Assistant.
 
 ## Segnalazioni
 
