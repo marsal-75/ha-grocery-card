@@ -47,7 +47,7 @@ blueprint:
         Scegli l'azione notify da eseguire. Sono disponibili le variabili
         notification_title, notification_message e notification_click_action.
       selector:
-        action:
+        action: {}
 
 mode: restart
 max_exceeded: silent
@@ -61,6 +61,8 @@ actions:
   - variables:
       todo_entity: !input todo_entity
       ids_helper: !input ids_helper
+
+  - variables:
       ids_attuali: >-
         {% set valore = states(ids_helper) %}
         {{ valore.split(',') if valore not in ['unknown', 'unavailable', ''] else [] }}
