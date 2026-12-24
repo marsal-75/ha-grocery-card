@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Grocery HA Card</title>
+  <desc id="desc">Home Assistant grocery list and shared product catalog cards</desc>
+  <rect width="1200" height="420" rx="28" fill="#191919"/>
+  <rect x="42" y="42" width="1116" height="336" rx="22" fill="#242424" stroke="#414141" stroke-width="2"/>
+  <rect x="84" y="100" width="118" height="118" rx="26" fill="#6ca049"/>
+  <path d="M118 133h50l-5 60h-40zM127 133c0-19 32-19 32 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 155h26M130 172h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <text x="242" y="155" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="54" font-weight="700">Grocery HA Card</text>
+  <text x="244" y="207" fill="#c9c9c9" font-family="Arial,Helvetica,sans-serif" font-size="27">Lista della spesa + catalogo prodotti</text>
+  <rect x="244" y="252" width="230" height="52" rx="12" fill="#6ca049"/>
+  <text x="359" y="286" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700">HOME ASSISTANT</text>
+  <text x="510" y="286" fill="#a8b89a" font-family="Arial,Helvetica,sans-serif" font-size="22">Due card · Un unico catalogo condiviso</text>
+</svg>
