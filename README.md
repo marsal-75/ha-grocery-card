@@ -97,6 +97,45 @@ accent: "#6ca049"
 
 La card legge e aggiorna `input_text.lista_spesa_category_order`. Il suo stato contiene gli indici delle categorie separati da virgole. Se l'helper è vuoto o contiene un ordine precedente, la card aggiunge automaticamente le categorie mancanti in coda.
 
+## Blueprint: notifica nuovi prodotti
+
+Il repository include un Blueprint Home Assistant facoltativo che raggruppa i prodotti aggiunti alla lista e invia una sola notifica dopo un intervallo dall'ultimo inserimento. Funziona per gli inserimenti provenienti dalla card, da Alexa o da altre integrazioni che aggiungono elementi alla stessa To-do list.
+
+**Importazione:** apri il file [Notifica nuovi prodotti](blueprints/automation/grocery_card/notify_new_products.yaml) su GitHub e usa il pulsante **Import Blueprint** (oppure copia il file nella cartella `config/blueprints/automation/grocery_card/`).
+
+### Helper necessario
+
+Prima di creare l'automazione, crea un helper di tipo **Testo** da **Impostazioni → Dispositivi e servizi → Helper**. Dagli un nome come “Spesa - Nuovi prodotti”, con Entity ID ad esempio `input_text.spesa_nuovi_prodotti`. Imposta la lunghezza massima a **255** caratteri.
+
+### Creazione dell'automazione
+
+1. Apri **Impostazioni → Automazioni e scene → Blueprint** e importa il Blueprint.
+2. Crea una nuova automazione basata su **Grocery HA Card - Notifica nuovi prodotti**.
+3. Seleziona la To-do list della spesa e l'helper appena creato.
+4. Imposta il ritardo (30 secondi per default), il titolo e il percorso da aprire dalla notifica.
+5. Nel campo **Azione di notifica**, scegli il servizio notify che usi sul tuo Home Assistant.
+
+L'azione di notifica può usare queste tre variabili:
+
+- `{{ notification_title }}`: titolo configurato nel Blueprint.
+- `{{ notification_message }}`: testo generato con uno o più prodotti.
+- `{{ notification_click_action }}`: percorso configurato per il tocco sulla notifica.
+
+Esempio di azione da configurare, adattando il servizio `notify.famiglia` al proprio:
+
+```yaml
+- action: notify.famiglia
+  data:
+    title: "{{ notification_title }}"
+    message: "{{ notification_message }}"
+    data:
+      clickAction: "{{ notification_click_action }}"
+      channel: info
+      importance: high
+```
+
+Il Blueprint accumula gli UID degli articoli, attende il tempo configurato dall'ultimo inserimento e notifica solo quelli ancora presenti nella lista con stato **Da fare**. L'helper viene svuotato al termine dell'elaborazione.
+
 ## Note
 
 - Il raggruppamento per categoria della lista viene salvato nel browser del dispositivo; l'elenco prodotti e le categorie sono invece memorizzati nelle To-do list di Home Assistant.
