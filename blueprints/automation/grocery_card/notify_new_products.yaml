@@ -3,7 +3,9 @@ blueprint:
   description: >-
     Raggruppa i prodotti aggiunti a una To-do list e invia una notifica
     dopo un intervallo dall'ultimo inserimento. Richiede un helper input_text
-    per accumulare temporaneamente gli UID.
+    per accumulare temporaneamente gli UID. L'helper deve avere una lunghezza
+    massima di almeno 255 caratteri, altrimenti gli UID possono essere troncati
+    e alcuni prodotti non compariranno nella notifica.
   domain: automation
   input:
     todo_entity:
@@ -15,7 +17,9 @@ blueprint:
             - domain: todo
     ids_helper:
       name: Helper per gli UID temporanei
-      description: Helper input_text usato per accumulare gli UID dei nuovi prodotti.
+      description: >-
+        Helper input_text usato per accumulare gli UID dei nuovi prodotti.
+        Imposta la lunghezza massima dell'helper ad almeno 255 caratteri.
       selector:
         entity:
           filter:
