@@ -101,7 +101,7 @@ La card legge e aggiorna `input_text.lista_spesa_category_order`. Il suo stato c
 
 Il repository include un Blueprint Home Assistant facoltativo che raggruppa i prodotti aggiunti alla lista e invia una sola notifica dopo un intervallo dall'ultimo inserimento. Funziona per gli inserimenti provenienti dalla card, da Alexa o da altre integrazioni che aggiungono elementi alla stessa To-do list.
 
-**Importazione:** apri il file [Notifica nuovi prodotti](blueprints/automation/grocery_card/notify_new_products.yaml) su GitHub e usa il pulsante **Import Blueprint** (oppure copia il file nella cartella `config/blueprints/automation/grocery_card/`).
+**[Importa il Blueprint direttamente in Home Assistant](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://github.com/marsal-75/ha-grocery-card/blob/main/blueprints/automation/grocery_card/notify_new_products.yaml)** oppure apri il file [Notifica nuovi prodotti](blueprints/automation/grocery_card/notify_new_products.yaml) e copia il contenuto nella cartella `config/blueprints/automation/grocery_card/`.
 
 ### Helper necessario
 
