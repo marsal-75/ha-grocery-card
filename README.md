@@ -1,5 +1,7 @@
 # Grocery HA Card
 
+![Grocery HA Card](assets/grocery-ha-card.svg)
+
 Due custom card per Home Assistant per gestire una lista della spesa e un catalogo prodotti condiviso.
 
 - **Grocery List Card** (`custom:grocery-card`): aggiunta rapida, suggerimenti dal catalogo, spunta degli articoli acquistati e raggruppamento per categoria.
