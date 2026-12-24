@@ -1,0 +1,113 @@
+blueprint:
+  name: Grocery HA Card - Notifica nuovi prodotti
+  description: >-
+    Raggruppa i prodotti aggiunti a una To-do list e invia una notifica
+    dopo un intervallo dall'ultimo inserimento. Richiede un helper input_text
+    per accumulare temporaneamente gli UID.
+  domain: automation
+  input:
+    todo_entity:
+      name: Lista della spesa
+      description: To-do list da monitorare.
+      selector:
+        entity:
+          filter:
+            - domain: todo
+    ids_helper:
+      name: Helper per gli UID temporanei
+      description: Helper input_text usato per accumulare gli UID dei nuovi prodotti.
+      selector:
+        entity:
+          filter:
+            - domain: input_text
+    delay_seconds:
+      name: Attesa dopo l'ultimo inserimento
+      description: Tempo in secondi prima di inviare la notifica.
+      default: 30
+      selector:
+        number:
+          min: 1
+          max: 600
+          step: 1
+          unit_of_measurement: s
+          mode: box
+    notification_title:
+      name: Titolo della notifica
+      default: "🛒 LISTA DELLA SPESA"
+      selector:
+        text:
+    click_action:
+      name: Percorso da aprire toccando la notifica
+      default: /lovelace-mobile/spesa
+      selector:
+        text:
+    notification_actions:
+      name: Azione di notifica
+      description: >-
+        Scegli l'azione notify da eseguire. Sono disponibili le variabili
+        notification_title, notification_message e notification_click_action.
+      selector:
+        action:
+
+mode: restart
+max_exceeded: silent
+
+triggers:
+  - trigger: todo.item_added
+    target:
+      entity_id: !input todo_entity
+
+actions:
+  - variables:
+      todo_entity: !input todo_entity
+      ids_helper: !input ids_helper
+      ids_attuali: >-
+        {% set valore = states(ids_helper) %}
+        {{ valore.split(',') if valore not in ['unknown', 'unavailable', ''] else [] }}
+      ids_evento: "{{ trigger.item_ids | map('string') | list }}"
+
+  - action: input_text.set_value
+    target:
+      entity_id: !input ids_helper
+    data:
+      value: "{{ (ids_attuali + ids_evento) | unique | join(',') }}"
+
+  - delay:
+      seconds: !input delay_seconds
+
+  - variables:
+      ids_da_notificare: "{{ states(ids_helper).split(',') }}"
+
+  - action: todo.get_items
+    target:
+      entity_id: !input todo_entity
+    data:
+      status: needs_action
+    response_variable: lista
+
+  - variables:
+      nuovi_prodotti: >-
+        {{ lista[todo_entity]['items']
+           | selectattr('uid', 'in', ids_da_notificare)
+           | map(attribute='summary')
+           | list }}
+      notification_title: !input notification_title
+      notification_click_action: !input click_action
+      notification_message: >-
+        {% if nuovi_prodotti | length == 1 %}
+          Aggiunto: {{ nuovi_prodotti[0] }}
+        {% else %}
+          Nuovi prodotti: {{ nuovi_prodotti | join(', ') }}
+        {% endif %}
+
+  - if:
+      - condition: template
+        value_template: "{{ nuovi_prodotti | length > 0 }}"
+    then:
+      - sequence: !input notification_actions
+
+  - action: input_text.set_value
+    target:
+      entity_id: !input ids_helper
+    data:
+      value: ""
