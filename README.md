@@ -1,0 +1,110 @@
+# Grocery HA Card
+
+Due custom card per Home Assistant per gestire una lista della spesa e un catalogo prodotti condiviso.
+
+- **Grocery List Card** (`custom:grocery-card`): aggiunta rapida, suggerimenti dal catalogo, spunta degli articoli acquistati e raggruppamento per categoria.
+- **Grocery Catalog Card** (`custom:grocery-catalog-card`): gestione del catalogo, assegnazione e riordino delle categorie, rinomina ed eliminazione dei prodotti.
+
+Le due card sono contenute nello stesso file JavaScript: installandolo vengono registrate entrambe.
+
+## Funzionalità
+
+### Lista della spesa
+- Legge e aggiorna una To-do list di Home Assistant.
+- Aggiunge nuovi prodotti e li inserisce automaticamente nel catalogo, se non sono già presenti.
+- Suggerisce prodotti del catalogo mentre si digita (massimo 6 suggerimenti).
+- Permette di contrassegnare gli articoli come acquistati e di eliminare in blocco quelli completati.
+- Può mostrare gli articoli raggruppati per categoria.
+- Include un collegamento alla vista del catalogo.
+
+### Catalogo prodotti
+- Usa una seconda To-do list come archivio condiviso dei prodotti.
+- Permette di assegnare una categoria, rinominare un prodotto e rimuoverlo.
+- Consente di comprimere/espandere le categorie e di modificarne l'ordine.
+- I prodotti senza categoria vengono inseriti in **Da classificare**.
+
+## Requisiti
+
+- Home Assistant con l'integrazione **To-do list** e le azioni `todo.add_item`, `todo.update_item`, `todo.remove_item`.
+- Una To-do list per la spesa e una per il catalogo prodotti.
+- Un helper `input_text.lista_spesa_category_order` per memorizzare l'ordine delle categorie. La card usa questo entity ID per entrambe le viste.
+
+Esempi di entità predefinite:
+
+| Scopo | Entity ID |
+|---|---|
+| Lista della spesa | `todo.lista_spesa` |
+| Catalogo prodotti | `todo.catalogo_prodotti` |
+| Ordine categorie | `input_text.lista_spesa_category_order` |
+
+Le entità della lista e del catalogo possono essere personalizzate nella configurazione YAML. L'helper per l'ordine categorie, invece, è attualmente fissato nel codice.
+
+## Installazione con HACS
+
+1. Apri **HACS**.
+2. Apri il menu in alto a destra e scegli **Repository personalizzati**.
+3. Inserisci `https://github.com/marsal-75/ha-grocery-card`.
+4. Seleziona la categoria **Dashboard** (nelle versioni precedenti può essere chiamata **Lovelace** o **Plugin**) e premi **Aggiungi**.
+5. Cerca **Grocery HA Card**, apri il repository e seleziona **Scarica**.
+6. Ricarica la pagina di Home Assistant.
+
+HACS registra automaticamente la risorsa della card nei dashboard gestiti dall'interfaccia. Se gestisci manualmente le risorse YAML, aggiungi:
+
+```yaml
+url: /hacsfiles/ha-grocery-card/grocery-card.js
+type: module
+```
+
+## Configurazione
+
+### Card lista della spesa
+
+Aggiungi una scheda manuale e usa:
+
+```yaml
+type: custom:grocery-card
+entity: todo.lista_spesa
+catalog_entity: todo.catalogo_prodotti
+catalog_path: /lovelace-mobile/catalogo
+title: Lista della spesa
+accent: "#6ca049"
+```
+
+### Card catalogo prodotti
+
+Nella vista dedicata al catalogo:
+
+```yaml
+type: custom:grocery-catalog-card
+entity: todo.catalogo_prodotti
+title: Catalogo prodotti
+accent: "#6ca049"
+```
+
+### Opzioni
+
+| Opzione | Card | Default | Descrizione |
+|---|---|---|---|
+| `entity` | entrambe | `todo.lista_spesa` / `todo.catalogo_prodotti` | Entity ID della To-do list utilizzata |
+| `catalog_entity` | lista | `todo.catalogo_prodotti` | Entity ID del catalogo consultato per i suggerimenti |
+| `catalog_path` | lista | `/lovelace-mobile/catalogo` | Percorso aperto dal comando “Gestisci catalogo” |
+| `title` | entrambe | titolo predefinito | Titolo visualizzato |
+| `accent` | entrambe | `#6ca049` | Colore di accento in formato CSS |
+
+### Helper per l'ordine delle categorie
+
+La card legge e aggiorna `input_text.lista_spesa_category_order`. Il suo stato contiene gli indici delle categorie separati da virgole. Se l'helper è vuoto o contiene un ordine precedente, la card aggiunge automaticamente le categorie mancanti in coda.
+
+## Note
+
+- Il raggruppamento per categoria della lista viene salvato nel browser del dispositivo; l'elenco prodotti e le categorie sono invece memorizzati nelle To-do list di Home Assistant.
+- La categoria di un prodotto è salvata nella descrizione della To-do list nel formato `categoria: Nome categoria`.
+- Le categorie iniziali sono definite nel file JavaScript e includono **Extra** prima di **Da classificare**.
+
+## Segnalazioni
+
+Per bug o richieste di funzionalità, apri una [Issue](https://github.com/marsal-75/ha-grocery-card/issues).
+
+## Licenza
+
+Distribuito con licenza MIT. Vedi [LICENSE](LICENSE).
